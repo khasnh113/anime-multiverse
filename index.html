@@ -1170,7 +1170,11 @@ function showSaitamaUltimate(){
     ctx.clearRect(0,0,512,512);
     ctx.fillStyle='rgba(230,240,255,.18)';ctx.fillRect(64,410,384,2);
     const f=saitamaPreviewFrame;
-    if(saitamaPreviewShowVfx){const v=saitamaVfxImgs[f];if(v&&v.complete&&v.naturalWidth)ctx.drawImage(v,48,48,416,416);}
+    if(saitamaPreviewShowVfx){
+      const v=saitamaVfxImgs[f];
+      // VFX origin shifted toward Saitama's forward fist; keep VFX behind the character.
+      if(v&&v.complete&&v.naturalWidth)ctx.drawImage(v,140,90,416,416);
+    }
     const c=saitamaCharImgs[f];if(c&&c.complete&&c.naturalWidth)ctx.drawImage(c,128,128,256,256);
     const label=document.getElementById('saitamaFrameLabel');if(label)label.textContent='Frame '+String(f+1).padStart(2,'0')+' / 24';
   };
