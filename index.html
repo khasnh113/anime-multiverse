@@ -1466,4 +1466,72 @@ step=function(){
  })().finally(()=>g.busy=false)
 }
 })()
-</script></html>
+</script><script>
+/* Alpha 1.0.7 — Team slot showcase for Thanh Long Thần Xạ.
+   Uses the already embedded original portrait and idle pixel GIF; no assets are redrawn. */
+(()=>{
+  const HERO_ID=100;
+  const originalSlot=window.slot088;
+  if(typeof originalSlot!=='function') return;
+  function closeTeamHeroShowcase(){
+    const old=document.getElementById('teamHeroShowcase100');
+    if(old) old.remove();
+    document.removeEventListener('keydown',teamHeroEsc100);
+  }
+  function teamHeroEsc100(e){if(e.key==='Escape')closeTeamHeroShowcase()}
+  window.showTeamHeroShowcase100=function(){
+    closeTeamHeroShowcase();
+    const overlay=document.createElement('div');
+    overlay.id='teamHeroShowcase100';
+    overlay.innerHTML=`<section class="thShowcasePanel100" role="dialog" aria-modal="true" aria-label="Thanh Long Thần Xạ">
+      <button class="thShowcaseClose100" type="button" aria-label="Đóng">×</button>
+      <div class="thShowcaseHeading100"><span>UR LIMITED · PHONG</span><h2>Thanh Long Thần Xạ</h2><small>XẠ THỦ · HÀNG SAU</small></div>
+      <div class="thShowcaseArtWrap100"><img class="thShowcaseArt100" alt="Ảnh minh họa Thanh Long Thần Xạ"></div>
+      <div class="thShowcaseGround100"><div class="thShowcaseAura100"></div><img class="thShowcaseIdle100" alt="Sprite pixel Thanh Long Thần Xạ đang đứng"></div>
+      <div class="thShowcaseFoot100"><span>★ UR</span><span>Hoạt ảnh chờ · Idle</span><button type="button" class="thShowcaseSkill100">Xem bộ kỹ năng</button></div>
+    </section>`;
+    const style=document.createElement('style');
+    style.id='teamHeroShowcaseStyle100';
+    style.textContent=`
+      #teamHeroShowcase100{position:fixed;inset:0;z-index:10080;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at 50% 35%,rgba(72,119,92,.38),rgba(3,9,20,.94) 68%);backdrop-filter:blur(7px);overflow:auto;}
+      .thShowcasePanel100{position:relative;width:min(100%,440px);max-height:94dvh;overflow:auto;border:1px solid #c7b16d;border-radius:22px;padding:15px 15px 12px;background:linear-gradient(165deg,#1d3541 0%,#101b2b 65%,#0b1422 100%);box-shadow:0 0 0 3px #243d39,0 18px 70px #000b,inset 0 0 28px #b6d58a18;color:#f5e7b9;text-align:center;}
+      .thShowcaseClose100{position:absolute;right:9px;top:8px;z-index:3;width:38px;height:38px;border:1px solid #d7c27f;border-radius:50%;background:#101b2beF;color:#fff;font-size:26px;line-height:1;padding:0;}
+      .thShowcaseHeading100{position:relative;z-index:1;padding:4px 38px 8px;}
+      .thShowcaseHeading100 span{font-size:10px;letter-spacing:2px;color:#b9e69d;font-weight:800;}
+      .thShowcaseHeading100 h2{font-size:clamp(20px,5vw,27px);line-height:1.15;margin:5px 0;color:#f8e5a7;text-shadow:0 2px 9px #000;}
+      .thShowcaseHeading100 small{font-size:10px;letter-spacing:1.5px;color:#c6d4c0;}
+      .thShowcaseArtWrap100{position:relative;margin:0 auto;width:min(100%,330px);height:min(52dvh,590px);display:flex;align-items:center;justify-content:center;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#d9e8c633,transparent 70%);}
+      .thShowcaseArt100{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 16px #0008);}
+      .thShowcaseGround100{height:110px;position:relative;margin:-2px auto 0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+      .thShowcaseAura100{position:absolute;bottom:10px;width:140px;height:24px;border-radius:50%;background:radial-gradient(ellipse,#a7e9a6aa 0%,#66bda355 48%,transparent 75%);filter:blur(5px);animation:thAuraPulse100 2.1s ease-in-out infinite;}
+      .thShowcaseIdle100{position:relative;z-index:1;width:104px;height:104px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 5px #0009);animation:thIdleSway100 2.2s ease-in-out infinite;transform-origin:50% 88%;}
+      .thShowcaseFoot100{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #718b6755;padding:10px 2px 1px;font-size:11px;color:#d9dfc7;}
+      .thShowcaseFoot100>span:first-child{color:#f5d77c;font-weight:800;}
+      .thShowcaseSkill100{margin:0;padding:7px 12px;border:1px solid #c8a95e;border-radius:9px;background:linear-gradient(#5c713f,#30452f);color:#fff2c6;font-size:11px;}
+      @keyframes thIdleSway100{0%,100%{transform:translateY(1px) rotate(-1.5deg)}25%{transform:translateY(-3px) rotate(1deg)}50%{transform:translateY(0) rotate(2deg)}75%{transform:translateY(-2px) rotate(-.5deg)}}
+      @keyframes thAuraPulse100{0%,100%{opacity:.55;transform:scaleX(.9)}50%{opacity:1;transform:scaleX(1.12)}}
+      @media(max-height:680px){.thShowcaseArtWrap100{height:43dvh}.thShowcaseGround100{height:86px}.thShowcaseIdle100{width:82px;height:82px}}
+      @media(prefers-reduced-motion:reduce){.thShowcaseIdle100,.thShowcaseAura100{animation:none}}
+    `;
+    document.head.appendChild(style);
+    const portrait=overlay.querySelector('.thShowcaseArt100');
+    portrait.src=portraits[HERO_ID]||'';
+    const idle=overlay.querySelector('.thShowcaseIdle100');
+    idle.src=anim09[HERO_ID]||'';
+    overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.thShowcaseClose100'))closeTeamHeroShowcase()});
+    overlay.querySelector('.thShowcaseSkill100').addEventListener('click',()=>{closeTeamHeroShowcase();jadeView()});
+    document.body.appendChild(overlay);
+    document.addEventListener('keydown',teamHeroEsc100);
+  };
+  window.slot088=function(j){
+    const root=document.querySelector('.slots8');
+    const b=root?.children[j];
+    const active=root?.querySelector('.chosen088');
+    // Keep the existing tap-to-select / swap workflow intact. Only an ordinary
+    // tap on the occupied Thanh Long slot opens the visual showcase.
+    if(!active && typeof p!=='undefined' && p.team[j]===HERO_ID){window.showTeamHeroShowcase100();return;}
+    return originalSlot(j);
+  };
+})();
+</script>
+</html>
