@@ -1533,5 +1533,60 @@ step=function(){
     return originalSlot(j);
   };
 })();
+
+// TEST ACCOUNT: grant the complete roster without changing normal accounts.
+(function installFullRosterTestAccount(){
+  const isFullRosterTestAccount = () => /^(test|tester|test\d*)$/i.test(String(user || '').trim());
+  function grantFullRosterToTestAccount(){
+    if(!isFullRosterTestAccount() || !p || !Array.isArray(heroes) || !Array.isArray(p.owned)) return false;
+    const owned = new Set(p.owned);
+    let changed = false;
+    for(let i=0;i<heroes.length;i++){
+      if(!owned.has(i)){
+        p.owned.push(i);
+        owned.add(i);
+        changed = true;
+      }
+    }
+    // Create one valid copy record for every newly unlocked character.
+    // Existing copies, stars, locks, currencies and team slots are preserved.
+    if(typeof sync09 === 'function') sync09(p);
+    if(changed && typeof save === 'function') save();
+    return changed;
+  }
+
+  const chooseBeforeFullRosterTest = choose;
+  choose = function(server){
+    const key = String(user || '') + '-' + server;
+    const existed = !!db[key];
+    const result = chooseBeforeFullRosterTest.call(this,server);
+    if(existed) grantFullRosterToTestAccount();
+    return result;
+  };
+
+  const createBeforeFullRosterTest = create;
+  create = function(){
+    const result = createBeforeFullRosterTest.apply(this,arguments);
+    grantFullRosterToTestAccount();
+    return result;
+  };
+
+  // Keep all 101 characters available whenever the test account opens its roster.
+  const renderRosterBeforeFullRosterTest = renderRoster;
+  renderRoster = function(){
+    const result = renderRosterBeforeFullRosterTest.apply(this,arguments);
+    if(isFullRosterTestAccount()){
+      const root = document.querySelector('.roster8');
+      if(root && !root.querySelector('.fullRosterTestBadge')){
+        const badge = document.createElement('div');
+        badge.className = 'fullRosterTestBadge';
+        badge.textContent = 'TÀI KHOẢN TEST · ĐÃ MỞ KHÓA ' + new Set(p.owned).size + '/' + heroes.length + ' TƯỚNG';
+        badge.style.cssText = 'margin:8px 0;padding:9px 12px;border:1px solid #d9b96d;border-radius:10px;background:#172b43;color:#f6d98c;text-align:center;font-weight:800;font-size:12px;letter-spacing:.3px';
+        root.insertBefore(badge,root.children[1] || null);
+      }
+    }
+    return result;
+  };
+})();
 </script>
 </html>
