@@ -1170,12 +1170,17 @@ function showSaitamaUltimate(){
     ctx.clearRect(0,0,512,512);
     ctx.fillStyle='rgba(230,240,255,.18)';ctx.fillRect(64,410,384,2);
     const f=saitamaPreviewFrame;
+    // Draw the fighter first. The transparent VFX streaks must render OVER the fist,
+    // otherwise the impact flash is hidden behind Saitama.
+    const c=saitamaCharImgs[f];
+    if(c&&c.complete&&c.naturalWidth)ctx.drawImage(c,128,128,256,256);
+
     if(saitamaPreviewShowVfx){
       const v=saitamaVfxImgs[f];
-      // VFX origin shifted toward Saitama's forward fist; keep VFX behind the character.
-      if(v&&v.complete&&v.naturalWidth)ctx.drawImage(v,140,90,416,416);
+      // Align the VFX burst center with the forward fist: same X, 40px higher.
+      // VFX is intentionally drawn after the character so the impact flash is visible.
+      if(v&&v.complete&&v.naturalWidth)ctx.drawImage(v,140,50,416,416);
     }
-    const c=saitamaCharImgs[f];if(c&&c.complete&&c.naturalWidth)ctx.drawImage(c,128,128,256,256);
     const label=document.getElementById('saitamaFrameLabel');if(label)label.textContent='Frame '+String(f+1).padStart(2,'0')+' / 24';
   };
   const tick=(t)=>{
