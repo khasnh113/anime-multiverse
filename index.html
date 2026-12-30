@@ -1170,17 +1170,29 @@ function showSaitamaUltimate(){
     ctx.clearRect(0,0,512,512);
     ctx.fillStyle='rgba(230,240,255,.18)';ctx.fillRect(64,410,384,2);
     const f=saitamaPreviewFrame;
-    // Put the energy ring behind Saitama so the character silhouette stays clear.
-    // At frame 19 the VFX burst origin is around (95,130) in its 256px cell.
-    // The forward fist anchor is around (103,66) in the 128px character cell,
-    // rendered at 2x. A 340px VFX gives scale 1.328; origin (207,89)
-    // aligns the burst center to the fist anchor (approximately x=334,y=260).
-    if(saitamaPreviewShowVfx){
-      const v=saitamaVfxImgs[f];
-      if(v&&v.complete&&v.naturalWidth)ctx.drawImage(v,207,89,340,340);
-    }
+    const v=saitamaVfxImgs[f];
     const c=saitamaCharImgs[f];
-    if(c&&c.complete&&c.naturalWidth)ctx.drawImage(c,128,128,256,256);
+
+    // Composite VFX in two passes:
+    // 1) Draw the full burst behind Saitama, with its origin aligned to the extended fist.
+    // 2) Re-draw only the forward horizontal beam over the fist, not over the face/body.
+    if(saitamaPreviewShowVfx && v && v.complete && v.naturalWidth){
+      ctx.drawImage(v,190,109,300,300);
+    }
+
+    if(c && c.complete && c.naturalWidth){
+      ctx.drawImage(c,128,128,256,256);
+    }
+
+    if(saitamaPreviewShowVfx && v && v.complete && v.naturalWidth){
+      ctx.save();
+      ctx.beginPath();
+      // Narrow foreground strip: the beam exits from the fist and travels right.
+      ctx.rect(328,240,184,36);
+      ctx.clip();
+      ctx.drawImage(v,190,109,300,300);
+      ctx.restore();
+    }
     const label=document.getElementById('saitamaFrameLabel');if(label)label.textContent='Frame '+String(f+1).padStart(2,'0')+' / 24';
   };
   const tick=(t)=>{
